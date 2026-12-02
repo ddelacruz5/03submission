@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Additional Information -->
+    <meta name="author" content="E.Dela Cruz | Ddelacruz5">
+    <meta name="description" content="Sign up to become a member and get free shipping, points on every purchase and exclusive offers.">
+
+    <title>Become a Member | Patio Furniture &amp; Decor</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="signup">
+        <!-- Back to the home page -->
+        <a href="index.html" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+                <title>Back to Patio Furniture &amp; Decor</title>
+                <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                <path d="M512 256A256 256 0 1 0 0 256a256 256 0 1 0 512 0zM116.7 244.7l112-112c4.6-4.6 11.5-5.9 17.4-3.5s9.9 8.3 9.9 14.8l0 64 96 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32l-96 0 0 64c0 6.5-3.9 12.3-9.9 14.8s-12.9 1.1-17.4-3.5l-112-112c-6.2-6.2-6.2-16.4 0-22.6z" />
+            </svg>
+        </a>
+
+        <div class="intro">
+            <h1>Sign up to become a Member.</h1>
+            <p>You’re just one step away from free shipping, points on every purchase, and so much more!</p>
+        </div>
+
+        <div class="signup-body">
+            <form action="thank-you.html" method="POST">
+                <div class="fields">
+                    <!-- Name -->
+                    <div class="field">
+                        <label for="full-name">Your Name *</label>
+                        <input type="text" id="full-name" name="full-name" placeholder="Mark Carney" autocomplete="name" pattern="\s*\S+(\s+\S+)+\s*" aria-describedby="full-name-help" required>
+                        <p class="help" id="full-name-help">Please enter your first and last name.</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="mark@carney.ca" autocomplete="email" aria-describedby="email-help" required>
+                        <p class="help" id="email-help">Your email address is where we’ll send important account information and order updates.</p>
+                    </div>
+
+                    <!-- Date of Birth (optional) -->
+                    <div class="field">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" min="1900-01-01" autocomplete="bday" aria-describedby="dob-help">
+                        <p class="help" id="dob-help">Your date of birth is used to send you a gift.</p>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="field">
+                        <label for="password">Choose a Password *</label>
+                        <input type="password" id="password" name="password" placeholder=" " autocomplete="new-password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z]).{8,24}" maxlength="24" aria-describedby="password-help" required>
+                        <div class="help" id="password-help">
+                            <p>Your password must have:</p>
+                            <ul>
+                                <li>an uppercase letter</li>
+                                <li>a lowercase letter</li>
+                                <li>a number or special character</li>
+                                <li>8-24 characters in total</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing consent (optional, never pre-checked) -->
+                <fieldset class="offers">
+                    <legend>Exclusive Offers</legend>
+                    <div class="option">
+                        <input type="checkbox" id="offers" name="offers" value="yes" aria-describedby="offers-help">
+                        <label for="offers">Yes! I would like to receive marketing emails with exclusive offers.</label>
+                    </div>
+                    <p class="info" id="offers-help">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                            <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                            <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+                        </svg>
+                        <span>Check the box above to sign up for marketing emails and get 250 BONUS POINTS. You can unsubscribe at any time.</span>
+                    </p>
+                </fieldset>
+
+                <button type="submit">Create Account</button>
+
+                <p class="fine-print">By creating an account, you’re joining a random Rewards Program and agree to the Terms and Conditions and Privacy Policy of the program. You also consent to receive account updates and transactional emails related to your membership. We promise not to spam you.</p>
+            </form>
+
+            <!-- Decorative maple leaves: 1 on phones, 2 on tablets, 3 on desktops -->
+            <div class="leaves">
+                <svg class="maple-leaf" viewBox="0 0 251 276" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M194.062 188.938C195.403 187.595 250.5 139.309 250.5 139.309L241.112 135.281C235.747 132.649 237.142 129.104 238.429 125.935C239.717 121.853 249.212 89.7876 249.212 89.7876C249.212 89.7876 223.622 95.1587 218.257 96.5015C214.234 97.7905 212.893 95.1587 211.551 92.4731C210.21 89.7876 203.504 75.0708 203.504 75.0708C203.504 75.0708 175.285 107.244 173.944 108.533C168.579 112.561 163.161 108.533 164.502 103.162C164.502 97.7905 179.309 33.5522 179.309 33.5522C179.309 33.5522 163.161 42.8979 157.796 45.5835C153.773 48.269 151.036 48.269 148.354 42.8979C145.618 38.8696 125.446 0.0366211 125.446 0.0366211C125.446 0.0366211 105.328 38.8696 102.646 42.8979C99.9635 48.269 97.2811 48.269 93.2039 45.5835C87.8391 42.8979 71.691 33.5522 71.691 33.5522C71.691 33.5522 86.4978 97.7905 86.4978 103.162C87.8391 108.533 82.4742 112.561 77.0558 108.533C75.7146 107.19 47.4957 75.0708 47.4957 75.0708C47.4957 75.0708 40.7897 89.7339 39.4485 92.4194C38.1073 95.105 36.7661 97.7368 32.7425 96.4478C27.324 95.105 1.78755 89.7339 1.78755 89.7339C1.78755 89.7339 11.2296 121.799 12.5708 125.881C13.8584 129.104 15.2532 132.595 9.88841 135.227L0.5 139.309C0.5 139.309 55.5429 187.595 56.9378 188.938C59.6738 191.624 62.3026 192.966 59.6738 201.023C56.9378 209.08 54.2554 219.875 54.2554 219.875C54.2554 219.875 105.328 209.08 110.747 207.737C115.414 207.253 120.564 209.08 120.564 214.451C120.564 219.822 117.453 275.037 117.453 275.037H133.547C133.547 275.037 130.436 219.875 130.436 214.451C130.436 209.026 135.532 207.253 140.307 207.737C145.672 209.08 196.745 219.875 196.745 219.875C196.745 219.875 194.062 209.08 191.38 201.023C188.697 192.966 191.38 191.624 194.062 188.938Z" />
+                </svg>
+                <svg class="maple-leaf" viewBox="0 0 251 276" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M194.062 188.938C195.403 187.595 250.5 139.309 250.5 139.309L241.112 135.281C235.747 132.649 237.142 129.104 238.429 125.935C239.717 121.853 249.212 89.7876 249.212 89.7876C249.212 89.7876 223.622 95.1587 218.257 96.5015C214.234 97.7905 212.893 95.1587 211.551 92.4731C210.21 89.7876 203.504 75.0708 203.504 75.0708C203.504 75.0708 175.285 107.244 173.944 108.533C168.579 112.561 163.161 108.533 164.502 103.162C164.502 97.7905 179.309 33.5522 179.309 33.5522C179.309 33.5522 163.161 42.8979 157.796 45.5835C153.773 48.269 151.036 48.269 148.354 42.8979C145.618 38.8696 125.446 0.0366211 125.446 0.0366211C125.446 0.0366211 105.328 38.8696 102.646 42.8979C99.9635 48.269 97.2811 48.269 93.2039 45.5835C87.8391 42.8979 71.691 33.5522 71.691 33.5522C71.691 33.5522 86.4978 97.7905 86.4978 103.162C87.8391 108.533 82.4742 112.561 77.0558 108.533C75.7146 107.19 47.4957 75.0708 47.4957 75.0708C47.4957 75.0708 40.7897 89.7339 39.4485 92.4194C38.1073 95.105 36.7661 97.7368 32.7425 96.4478C27.324 95.105 1.78755 89.7339 1.78755 89.7339C1.78755 89.7339 11.2296 121.799 12.5708 125.881C13.8584 129.104 15.2532 132.595 9.88841 135.227L0.5 139.309C0.5 139.309 55.5429 187.595 56.9378 188.938C59.6738 191.624 62.3026 192.966 59.6738 201.023C56.9378 209.08 54.2554 219.875 54.2554 219.875C54.2554 219.875 105.328 209.08 110.747 207.737C115.414 207.253 120.564 209.08 120.564 214.451C120.564 219.822 117.453 275.037 117.453 275.037H133.547C133.547 275.037 130.436 219.875 130.436 214.451C130.436 209.026 135.532 207.253 140.307 207.737C145.672 209.08 196.745 219.875 196.745 219.875C196.745 219.875 194.062 209.08 191.38 201.023C188.697 192.966 191.38 191.624 194.062 188.938Z" />
+                </svg>
+                <svg class="maple-leaf" viewBox="0 0 251 276" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M194.062 188.938C195.403 187.595 250.5 139.309 250.5 139.309L241.112 135.281C235.747 132.649 237.142 129.104 238.429 125.935C239.717 121.853 249.212 89.7876 249.212 89.7876C249.212 89.7876 223.622 95.1587 218.257 96.5015C214.234 97.7905 212.893 95.1587 211.551 92.4731C210.21 89.7876 203.504 75.0708 203.504 75.0708C203.504 75.0708 175.285 107.244 173.944 108.533C168.579 112.561 163.161 108.533 164.502 103.162C164.502 97.7905 179.309 33.5522 179.309 33.5522C179.309 33.5522 163.161 42.8979 157.796 45.5835C153.773 48.269 151.036 48.269 148.354 42.8979C145.618 38.8696 125.446 0.0366211 125.446 0.0366211C125.446 0.0366211 105.328 38.8696 102.646 42.8979C99.9635 48.269 97.2811 48.269 93.2039 45.5835C87.8391 42.8979 71.691 33.5522 71.691 33.5522C71.691 33.5522 86.4978 97.7905 86.4978 103.162C87.8391 108.533 82.4742 112.561 77.0558 108.533C75.7146 107.19 47.4957 75.0708 47.4957 75.0708C47.4957 75.0708 40.7897 89.7339 39.4485 92.4194C38.1073 95.105 36.7661 97.7368 32.7425 96.4478C27.324 95.105 1.78755 89.7339 1.78755 89.7339C1.78755 89.7339 11.2296 121.799 12.5708 125.881C13.8584 129.104 15.2532 132.595 9.88841 135.227L0.5 139.309C0.5 139.309 55.5429 187.595 56.9378 188.938C59.6738 191.624 62.3026 192.966 59.6738 201.023C56.9378 209.08 54.2554 219.875 54.2554 219.875C54.2554 219.875 105.328 209.08 110.747 207.737C115.414 207.253 120.564 209.08 120.564 214.451C120.564 219.822 117.453 275.037 117.453 275.037H133.547C133.547 275.037 130.436 219.875 130.436 214.451C130.436 209.026 135.532 207.253 140.307 207.737C145.672 209.08 196.745 219.875 196.745 219.875C196.745 219.875 194.062 209.08 191.38 201.023C188.697 192.966 191.38 191.624 194.062 188.938Z" />
+                </svg>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

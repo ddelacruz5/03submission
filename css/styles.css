@@ -1,0 +1,650 @@
+/* Assignment 3: Patio Furniture & Decor + Membership Sign-up
+   Mobile first: base styles = phone (Figma 393px)
+   768px = tablet (Figma 834px), 1024px = desktop (Figma 1440px) */
+
+/* Colour variables (provided in the starter file) */
+:root {
+    --accent: #C50712;
+    --grey: #717171;
+    --black: #000;
+    --white: #fff;
+}
+
+/* Basic page styles */
+
+body {
+    color: var(--black);
+    font-family: "Noto Sans", Arial, sans-serif;
+    line-height: 1.375;
+}
+
+h1 {
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+/* This reset removes list padding but not the default top/bottom margin */
+ul {
+    margin: 0;
+}
+
+/* Every underlined item is a link. Hover: bold, accent colour, no underline (README) */
+a {
+    color: var(--black);
+    transition: color 0.3s;
+}
+
+a:hover,
+a:focus {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+main {
+    padding: 1.5rem 1rem;
+}
+
+.inner-container {
+    margin: 0 auto;
+    max-width: 75rem;
+}
+
+/* Category cards */
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.category-list a {
+    align-items: center;
+    border: 1px solid var(--grey);
+    border-radius: 6px;
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem;
+}
+
+.category-list img {
+    flex-shrink: 0;
+    width: 6.25rem;
+}
+
+/* Horizontal scroll rows */
+
+.collection,
+.explore {
+    margin-top: 1rem;
+}
+
+.scroll-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: scroll;
+    padding-bottom: 1rem;
+}
+
+/* Each card is a 150px "window" that crops the wider photo */
+.card {
+    flex: 0 0 9.375rem;
+    overflow: hidden;
+}
+
+.card a {
+    display: block;
+}
+
+/* Fixed height, natural width (684 x 400 photo = 256.5px wide at 150px tall) */
+.card img {
+    height: 9.375rem;
+    margin-bottom: 0.375rem;
+    max-width: unset;
+}
+
+/* Hover or focus the link: the card grows to fit the whole photo (README: :has() + overflow) */
+.card:has(a:hover),
+.card:has(a:focus) {
+    flex-basis: auto;
+}
+
+/* Accordion */
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.accordion-item {
+    border: 1px solid var(--grey);
+}
+
+.accordion-header button {
+    align-items: center;
+    background-color: unset;
+    border: none;
+    color: var(--black);
+    cursor: pointer;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    text-align: left;
+    transition: color 0.3s;
+    width: 100%;
+}
+
+/* Closed: the arrow points right */
+.accordion-header svg {
+    flex-shrink: 0;
+    height: 1.5625rem;
+    transform: rotate(-90deg);
+    transition: transform 0.3s ease;
+}
+
+/* Hover: text + arrow turn the accent colour (svg uses fill="currentColor") */
+.accordion-header button:hover,
+.accordion-header button:focus {
+    color: var(--accent);
+}
+
+/* Hover, or panel open: the arrow rotates 90 degrees to point down */
+.accordion-header button:hover svg,
+.toggle-btn:has(+ .expanded) svg {
+    transform: rotate(0deg);
+}
+
+/* Shared toggle states */
+.collapsed {
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.3s;
+    visibility: hidden;
+}
+
+.expanded {
+    max-height: unset;
+    opacity: 1;
+    visibility: visible;
+}
+
+.accordion-content {
+    overflow: hidden;
+}
+
+.accordion-content ul {
+    border-top: 1px solid var(--grey);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.accordion-content a {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.accordion-content img {
+    flex-shrink: 0;
+    width: 2.5rem;
+}
+
+
+/* The dark overlay covers the whole viewport and centres the box */
+.modal {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: none;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    padding: 1.5rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+/* The red box: grows to its max width, never taller than the screen */
+.modal-content {
+    align-items: center;
+    background-color: var(--accent);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 1.5rem;
+    max-height: 100%;
+    max-width: 38rem;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.modal-close svg {
+    width: 1.5rem;
+}
+.modal-close {
+    align-items: center;
+    align-self: flex-end;
+    background-color: unset;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: var(--black);
+}
+.modal .maple-leaf {
+    flex-shrink: 0;
+    width: min(15rem, 100%);
+}
+
+.modal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.modal h2 {
+    font-size: 1.875rem;
+    margin-bottom: 0;
+}
+
+.btn {
+    background-color: var(--black);
+    border-radius: 6px;
+    color: var(--white);
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: var(--white);
+    color: var(--accent);
+}
+
+.btn:active {
+    background-color: var(--grey);
+    color: var(--white);
+}
+
+.modal .fine-print {
+    width: 100%;
+}
+
+/* Membership form */
+
+.signup {
+    margin: 0 auto;
+    max-width: 67.5rem;
+}
+
+.back-link {
+    color: var(--accent);
+    display: inline-block;
+}
+
+.back-link:hover,
+.back-link:focus {
+    color: var(--black);
+}
+
+.back-link svg {
+    width: 1.5rem;
+}
+
+.intro {
+    margin: 1rem 0 1.5rem 0;
+}
+
+.signup h1 {
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.375rem;
+}
+
+/* Right padding leaves room for the check / exclamation icon */
+.field input {
+    border: 1px solid var(--black);
+    height: 2.375rem;
+    padding: 0.5rem 2.5rem 0.5rem 0.5rem;
+    width: 100%;
+}
+
+.help {
+    color: var(--grey);
+    margin-top: 0.375rem;
+}
+
+.help ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+}
+
+/* Validation states: only after the user has typed something and left the field */
+.field input:not([type="date"]):valid:not(:focus):not(:placeholder-shown) {
+    background: url("../img/svg/check.svg") right 0.5rem center / 1.5rem no-repeat;
+}
+
+.field input:not([type="date"]):invalid:not(:focus):not(:placeholder-shown) {
+    background: url("../img/svg/exclamation.svg") right 0.5rem center / 1.5rem no-repeat;
+}
+
+/* A date input can't have a placeholder, so it uses :user-valid / :user-invalid instead */
+/* Sources: placeholder only works on text, search, url, tel, email, password, number:
+   https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/placeholder
+   :user-valid / :user-invalid only match after the user changes the field:
+   https://developer.mozilla.org/en-US/docs/Web/CSS/:user-valid
+   https://developer.mozilla.org/en-US/docs/Web/CSS/:user-invalid */
+.field input[type="date"]:user-valid:not(:focus) {
+    background: url("../img/svg/check.svg") right 0.5rem center / 1.5rem no-repeat;
+}
+
+.field input[type="date"]:user-invalid:not(:focus) {
+    background: url("../img/svg/exclamation.svg") right 0.5rem center / 1.5rem no-repeat;
+}
+
+.offers {
+    border: none;
+    margin: 1.25rem 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.offers legend {
+    font-weight: 700;
+    margin-bottom: 0.375rem;
+    padding: 0;
+}
+
+.option,
+.info {
+    align-items: flex-start;
+    display: flex;
+    gap: 0.375rem;
+}
+
+.option input {
+    flex-shrink: 0;
+    height: 1.5625rem;
+    margin: 0;
+    width: 1.5625rem;
+}
+
+.info {
+    margin-top: 0.375rem;
+}
+
+.info svg {
+    flex-shrink: 0;
+    width: 1.5625rem;
+}
+
+button[type="submit"] {
+    background-color: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: var(--white);
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.75rem;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+    background-color: var(--black);
+}
+
+button[type="submit"]:active {
+    background-color: var(--grey);
+}
+
+.signup .fine-print {
+    color: var(--grey);
+    margin-top: 1.25rem;
+}
+
+/* Decorative leaves: phones show only the first one */
+.leaves {
+    color: var(--accent);
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.leaves .maple-leaf {
+    display: block;
+    width: min(22.5rem, 100%);
+}
+
+.leaves .maple-leaf:not(:first-child) {
+    display: none;
+}
+
+.thank-you p {
+    margin-bottom: 1rem;
+}
+
+/* 
+   Tablet: 768px and up
+*/
+@media screen and (min-width: 768px) {
+    /* Category cards: two per row, 0.5rem gap */
+    .category-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .category-list li {
+        flex: 0 1 calc(50% - 0.25rem);
+    }
+
+    /* Bigger scroll cards */
+    .lounge .card,
+    .dining .card {
+        flex-basis: 12.5rem;
+    }
+
+    .lounge .card img {
+        height: 12.5rem;
+    }
+
+    /* Accordion links: two columns, 1rem gap */
+    .accordion-content ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .accordion-content li {
+        flex: 0 1 calc(50% - 0.5rem);
+    }
+
+    /* Modal leaf */
+    .modal .maple-leaf {
+        width: 15.625rem;
+    }
+
+    /* Form: two columns */
+    .signup {
+        padding: 3rem;
+    }
+
+    .fields {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.25rem 1rem;
+    }
+
+    .field {
+        flex: 0 1 calc(50% - 0.5rem);
+    }
+
+    /* Show the second leaf */
+    .leaves .maple-leaf {
+        width: calc(50% - 0.75rem);
+    }
+
+    .leaves .maple-leaf:nth-child(2) {
+        display: block;
+    }
+}
+
+/*
+   Desktop: 1024px and up
+*/
+@media screen and (min-width: 1024px) {
+    main {
+        padding-top: 2.25rem;
+    }
+
+    /* Category cards: one row of seven, image above text, no border */
+    .category-list {
+        flex-wrap: nowrap;
+        gap: 1rem;
+    }
+
+    .category-list li {
+        flex: 1;
+    }
+
+    .category-list a {
+        border: none;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Scroll cards */
+    .lounge .card {
+        flex-basis: 15.625rem;
+    }
+
+    .lounge .card img {
+        height: 15.625rem;
+    }
+
+    .dining .card img {
+        height: 12.5rem;
+    }
+
+    /* Accordion: two items per row, each item's links in one column */
+    .accordion {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .accordion-item {
+        flex: 0 1 calc(50% - 0.5rem);
+    }
+
+    .accordion-content li {
+        flex-basis: 100%;
+    }
+
+    /* Modal: leaf on the left, text on the right */
+    .modal-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 75rem;
+    }
+
+    .modal-close {
+        flex-basis: 100%;
+        justify-content: flex-end;
+    }
+
+    .modal .maple-leaf {
+        flex: 0 0 40%;
+    }
+
+    .modal-text {
+        flex: 0 1 50%;
+    }
+
+    .modal .fine-print {
+        text-align: right;
+    }
+
+    /* Form: one column of fields beside a column of three leaves */
+    .signup {
+        padding: 4rem;
+    }
+
+    .signup-body {
+        align-items: flex-start;
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    form {
+        flex: 2;
+    }
+
+    .fields {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .field {
+        flex: unset;
+    }
+
+    .leaves {
+        flex: 1;
+        flex-direction: column;
+        margin-top: 0;
+    }
+
+    .leaves .maple-leaf {
+        width: 100%;
+    }
+
+    .leaves .maple-leaf:last-child {
+        display: block;
+    }
+}
